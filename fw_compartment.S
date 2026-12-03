@@ -101,7 +101,14 @@ compartment_setup:
 	lly   t0, compartment_trap
 	csrw  mtvec, t0
 
-###3 Setup PCC
+###3 Enable RVV
+	# mstatus.VS = Initial (01), bits [10:9]
+	li    t0, 0x600
+	csrc  mstatus, t0
+	li    t0, 0x200
+	csrs  mstatus, t0
+
+###4 Setup PCC
 	# Load PCC
 	lly    t0, cheri_infinite_cap
 	ly     t0, 0(t0)
